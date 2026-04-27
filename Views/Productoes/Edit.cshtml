@@ -1,0 +1,70 @@
+﻿@model Parcial_tienda.Models.Producto
+
+@{
+    ViewData["Title"] = "Editar Producto";
+}
+
+<div class="d-flex justify-content-center mt-4">
+    <div class="card shadow-sm" style="width:100%; max-width:520px; border-radius:14px; overflow:hidden; border:none;">
+        <div style="background:#1a1a2e; padding:1.4rem 1.8rem;">
+            <h4 class="mb-0 fw-bold text-white">✏️ Editar Producto</h4>
+            <small style="color:rgba(255,255,255,0.55);">Modificá los datos del producto</small>
+        </div>
+
+        <div class="card-body p-4">
+            <form asp-action="Edit">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2" style="font-size:0.85rem;"></div>
+                <input type="hidden" asp-for="Id" />
+
+                <div class="mb-3">
+                    <label asp-for="Nombre" class="form-label fw-semibold text-muted" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.5px;"></label>
+                    <input asp-for="Nombre" class="form-control" style="border-radius:8px;" />
+                    <span asp-validation-for="Nombre" class="text-danger" style="font-size:0.8rem;"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Marca" class="form-label fw-semibold text-muted" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.5px;"></label>
+                    <input asp-for="Marca" class="form-control" style="border-radius:8px;" />
+                    <span asp-validation-for="Marca" class="text-danger" style="font-size:0.8rem;"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Precio" class="form-label fw-semibold text-muted" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.5px;"></label>
+                    <div class="input-group">
+                        <span class="input-group-text" style="border-radius:8px 0 0 8px; background:#f0f4f8; border-color:#dee2e6;">$</span>
+                        <input asp-for="Precio" class="form-control" style="border-radius:0 8px 8px 0;" />
+                    </div>
+                    <span asp-validation-for="Precio" class="text-danger" style="font-size:0.8rem;"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="CategoriaId" class="form-label fw-semibold text-muted" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.5px;">Categoría</label>
+                    <select asp-for="CategoriaId" class="form-select" asp-items="ViewBag.CategoriaId" style="border-radius:8px;"></select>
+                    <span asp-validation-for="CategoriaId" class="text-danger" style="font-size:0.8rem;"></span>
+                </div>
+
+                <div class="mb-4 d-flex align-items-center gap-2">
+                    <input asp-for="Favorito" class="form-check-input" style="width:18px; height:18px; cursor:pointer;" />
+                    <label asp-for="Favorito" class="form-label fw-semibold text-muted mb-0" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.5px;">Favorito </label>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn flex-fill fw-bold text-white"
+                            style="background:#1a1a2e; border-radius:50px; padding:0.55rem;">
+                        Guardar cambios
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary flex-fill fw-semibold"
+                       style="border-radius:50px; padding:0.55rem;">
+                        Cancelar
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

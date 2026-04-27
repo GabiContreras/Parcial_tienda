@@ -1,0 +1,52 @@
+﻿@model List<Parcial_tienda.Models.Producto>
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+
+
+
+<h1>Productos favoritos</h1>
+
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center mt-3">
+        <strong>No hay productos favoritos.</strong><br />
+        <small>Marcá favoritos desde la la lista de productos.</small>
+        <a asp-action="Index" asp-controller="Productoes" class="btn btn-primary"> Ver producto</a>
+
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">@item.Nombre</h5>
+                        <p class="card-text text-muted">@item.Categoria?.Nombre</p>
+                        <p class="card-text">
+                            <strong>$ @item.Precio</strong>
+                        </p>
+                    </div>
+                    <div class="card-footer text-end">
+                        <a asp-action="Details"
+                           asp-controller="Productoes"
+                           asp-route-id="@item.Id"
+                           class="btn btn-sm btn-outline-primary">
+                            Ver detalle
+                        </a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+@* <a asp-action="Create" asp-controller="Categorias" class="btn btn-primary"> Crear categoria</a>
+<a asp-action="Create" asp-controller="Productoes" class="btn btn-primary"> Añadir producto</a>
+<a asp-action="Index" asp-controller="Productoes" class="btn btn-primary"> Ver producto</a> *@
+

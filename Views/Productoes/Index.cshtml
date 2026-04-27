@@ -1,0 +1,123 @@
+﻿@model IEnumerable<Parcial_tienda.Models.Producto>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+
+<div style="background: #1a1a2e; border-radius: 14px; padding: 1.4rem 1.8rem; margin-bottom: 1.5rem;"
+     class="d-flex justify-content-between align-items-center">
+    <div>
+        <h4 class="mb-0 fw-bold text-white">Listado de Productos</h4>
+        <small style="color: rgba(255,255,255,0.55);">Todos los productos registrados en la tienda</small>
+    </div>
+    <a asp-action="Create" class="btn btn-sm fw-semibold text-white"
+       style="background:#e07530; border-radius:50px; padding: 0.45rem 1.3rem;">
+        Agregar
+    </a>
+</div>
+
+
+<div class="d-flex gap-3 mb-4">
+    <div class="card text-center px-4 py-2 shadow-sm" style="border-radius:12px; border:none;">
+        <span class="fs-4 fw-bold text-primary">@ViewBag.TotalProductos</span>
+        <span class="text-muted" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.5px;">Total productos</span>
+    </div>
+    <div class="card text-center px-4 py-2 shadow-sm" style="border-radius:12px; border:none;">
+        <span class="fs-4 fw-bold text-warning">@ViewBag.TotalFavoritos</span>
+        <span class="text-muted" style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.5px;">Favoritos </span>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card shadow-sm text-center p-5" style="border-radius:14px; border:none;">
+        <div style="font-size:3rem;">📭</div>
+        <h5 class="fw-bold mt-2">No hay productos cargados</h5>
+        <p class="text-muted mb-3">Todavía no se registró ningún producto en la tienda.</p>
+        <div>
+            <a asp-action="Create" class="btn fw-bold text-white"
+               style="background:#1a1a2e; border-radius:50px; padding:0.5rem 2rem;">
+                Agregar primer producto
+            </a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card shadow-sm" style="border-radius:14px; border:none; overflow:hidden;">
+        <table class="table table-hover mb-0">
+            <thead style="background:#f0f4f8;">
+                <tr>
+                    <th style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7a8d; font-weight:700; padding:1rem 1.2rem;">Nombre</th>
+                    <th style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7a8d; font-weight:700; padding:1rem 1.2rem;">Marca</th>
+                    <th style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7a8d; font-weight:700; padding:1rem 1.2rem;">Precio</th>
+                    <th style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7a8d; font-weight:700; padding:1rem 1.2rem;">Categoría</th>
+                    <th style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:#6b7a8d; font-weight:700; padding:1rem 1.2rem;">Favorito</th>
+                    <th style="padding:1rem 1.2rem;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr style="vertical-align:middle;">
+                        <td style="padding:0.9rem 1.2rem; font-weight:600; color:#2c3e50;">
+                            @Html.DisplayFor(modelItem => item.Nombre)
+                        </td>
+                        <td style="padding:0.9rem 1.2rem; color:#6b7a8d;">
+                            @Html.DisplayFor(modelItem => item.Marca)
+                        </td>
+                        <td style="padding:0.9rem 1.2rem; font-weight:600; color:#2f7fc1;">
+                            $ @Html.DisplayFor(modelItem => item.Precio)
+                        </td>
+                        <td style="padding:0.9rem 1.2rem;">
+                            <span style="background:#e8f0fe; color:#2f7fc1; border-radius:50px; padding:0.2rem 0.8rem; font-size:0.8rem; font-weight:600;">
+                                @item.Categoria?.Nombre
+                            </span>
+                        </td>
+                        <td style="padding:0.9rem 1.2rem;">
+                            <input type="checkbox"
+                                   class="form-check-input chk-favorito"
+                                   data-id="@item.Id"
+                            @(item.Favorito ? "checked" : "")
+                                   style="width:18px; height:18px; cursor:pointer;" />
+                        </td>
+                        <td style="padding:0.9rem 1.2rem;">
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@item.Id"
+                                   class="btn btn-sm fw-semibold"
+                                   style="background:#f0f4f8; color:#2c3e50; border-radius:8px; font-size:0.8rem;">
+                                     Editar
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id"
+                                   class="btn btn-sm fw-semibold"
+                                   style="background:#e8f2fb; color:#2f7fc1; border-radius:8px; font-size:0.8rem;">
+                                     Detalle
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@item.Id"
+                                   class="btn btn-sm fw-semibold"
+                                   style="background:#fdecea; color:#c0392b; border-radius:8px; font-size:0.8rem;">
+                                     Eliminar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.querySelectorAll('.chk-favorito').forEach(function (chk) {
+            chk.addEventListener('change', function () {
+                var id       = this.dataset.id;
+                var favorito = this.checked;
+                fetch('/Productoes/MarcarFavorito', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ id: id, favorito: favorito })
+                });
+            });
+        });
+    </script>
+}

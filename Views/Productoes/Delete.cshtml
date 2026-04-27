@@ -1,0 +1,70 @@
+﻿@model Parcial_tienda.Models.Producto
+
+@{
+    ViewData["Title"] = "Eliminar Producto";
+}
+
+<div class="d-flex justify-content-center mt-4">
+    <div class="card shadow-sm" style="width:100%; max-width:480px; border-radius:14px; overflow:hidden; border:none;">
+
+        <div style="background:#c0392b; padding:1.4rem 1.8rem;">
+            <h4 class="mb-0 fw-bold text-white">Eliminar Producto</h4>
+            <small style="color:rgba(255,255,255,0.65);">Esta acción no se puede deshacer</small>
+        </div>
+
+        <div class="card-body p-4">
+
+            <div class="alert alert-warning d-flex align-items-center gap-2 mb-4" style="border-radius:10px; font-size:0.88rem;">
+                <span style="font-size:1.2rem;"></span>
+                <span>¿Estás seguro que querés eliminar este producto?</span>
+            </div>
+
+            <div style="background:#f8f9fa; border-radius:12px; padding:1.2rem 1.4rem; margin-bottom:1.5rem;">
+                <dl class="row mb-0" style="font-size:0.92rem;">
+                    <dt class="col-sm-4 text-muted" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px;">Nombre</dt>
+                    <dd class="col-sm-8 fw-semibold">@Model.Nombre</dd>
+
+                    <dt class="col-sm-4 text-muted" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px;">Marca</dt>
+                    <dd class="col-sm-8">@Model.Marca</dd>
+
+                    <dt class="col-sm-4 text-muted" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px;">Precio</dt>
+                    <dd class="col-sm-8 fw-semibold" style="color:#2f7fc1;">$ @Model.Precio</dd>
+
+                    <dt class="col-sm-4 text-muted" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px;">Categoría</dt>
+                    <dd class="col-sm-8">
+                        <span style="background:#e8f0fe; color:#2f7fc1; border-radius:50px; padding:0.15rem 0.75rem; font-size:0.8rem; font-weight:600;">
+                            @Model.Categoria?.Nombre
+                        </span>
+                    </dd>
+
+                    <dt class="col-sm-4 text-muted mb-0" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px;">Favorito</dt>
+                    <dd class="col-sm-8 mb-0">
+                        @if (Model.Favorito)
+                        {
+                            <span style="color:#e07530; font-weight:600;"> Sí</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">No</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn flex-fill fw-bold text-white"
+                            style="background:#c0392b; border-radius:50px; padding:0.55rem;">
+                        Sí, eliminar
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-secondary flex-fill fw-semibold"
+                       style="border-radius:50px; padding:0.55rem;">
+                        Cancelar
+                    </a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
